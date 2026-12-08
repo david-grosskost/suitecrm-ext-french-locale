@@ -16,6 +16,11 @@ $mod_strings['LBL_TYPE'] = 'Type :';
 $app_list_strings['account_type_dom']['Analyst'] = 'Analyste';
 ```
 
+Une liste déroulante (`$app_list_strings`) touchée pour la première fois s'ajoute aussi à
+`$exemptDropdowns`, en fin du fichier commun : sans cela, SuiteCRM remplace toute la liste
+par les seuls choix traduits ici (une liste de statuts réduite à un choix, par exemple).
+Un test unitaire le vérifie.
+
 Pour trouver la clé d'un texte affiché, chercher ce texte dans l'image de suitecrm-core :
 
 ```bash
