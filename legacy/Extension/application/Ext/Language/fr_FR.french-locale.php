@@ -698,8 +698,8 @@ $app_strings['LBL_SUITE_TOP'] = 'Retour en haut';
 // items, which leaves only the items translated here (e.g. a task status
 // list with a single choice). The lists below are merged into the language
 // pack's lists instead, item by item.
-/** @var list<string> $exemptDropdowns Set by SuiteCRM */
-$exemptDropdowns = array_merge($exemptDropdowns, [
+/** @var list<string>|null $exemptDropdowns Set by SuiteCRM when it merges the lists, unset otherwise */
+$exemptDropdowns = array_merge($exemptDropdowns ?? [], [
     'moduleList',
     'account_type_dom',
     'lead_source_dom',

@@ -28,6 +28,16 @@ final class LanguageFileTest extends TestCase
         self::assertContains('from_another_file', $exempt);
     }
 
+    public function testLoadsWithoutTheExemptions(): void
+    {
+        // return_application_language() includes the file without $exemptDropdowns.
+        $app_list_strings = [];
+        $app_strings = [];
+        include self::FILE;
+
+        self::assertNotEmpty($app_strings);
+    }
+
     /**
      * Includes the file as SuiteCRM does (_mergeCustomAppListStrings).
      *
