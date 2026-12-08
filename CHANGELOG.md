@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/david-grosskost/suitecrm-ext-french-locale/compare/v0.1.1...v0.1.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* keep the untranslated choices of the translated dropdowns ([#8](https://github.com/david-grosskost/suitecrm-ext-french-locale/issues/8)) ([7f75836](https://github.com/david-grosskost/suitecrm-ext-french-locale/commit/7f75836503c0bee496bd2a589ae2325dd3f54118))
+
 ## [0.1.1](https://github.com/david-grosskost/suitecrm-ext-french-locale/compare/v0.1.0...v0.1.1) (2026-11-25)
 
 
