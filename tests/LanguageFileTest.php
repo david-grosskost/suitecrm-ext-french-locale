@@ -33,7 +33,7 @@ final class LanguageFileTest extends TestCase
      *
      * @param list<string> $exemptDropdowns
      *
-     * @return array{0: array<mixed>, 1: array<mixed>}
+     * @return array{0: array<mixed>, 1: list<string>}
      */
     private static function load(array $exemptDropdowns = []): array
     {
