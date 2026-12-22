@@ -1,0 +1,26 @@
+name: Trial
+on: pull_request
+permissions: { contents: read }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: The 8 December update, 0.31.1 to 0.31.2, every extension installed
+        run: |
+          set -uo pipefail
+          git clone -q --depth 1 -b feat/extension-install-check https://github.com/david-grosskost/suitecrm-devkit.git dk
+          export APP_SLUG=trial APP_HOST=trial.localhost DB_NAME=suitecrm DB_USER=suitecrm DB_PASSWORD=$(openssl rand -hex 12) DB_ROOT_PASSWORD=$(openssl rand -hex 12) ADMIN_USER=admin ADMIN_PASSWORD=$(openssl rand -hex 12)
+          export CHECK_SCRIPTS=$PWD/dk/.make/scripts/extension CHECK_DB_IMAGE=mirror.gcr.io/library/mariadb:11.8
+          use () { export CHECK_IMAGE=ghcr.io/david-grosskost/suitecrm-core:$1 CHECK_WORK=$PWD/work-$1; docker pull -q $CHECK_IMAGE; mkdir -p $CHECK_WORK; docker create --name c$1 $CHECK_IMAGE >/dev/null; docker cp c$1:/usr/local/share/suitecrm/extensions $CHECK_WORK/catalogue; docker compose --project-directory . -f dk/instance/compose.yaml -f dk/instance/compose.check.yaml up -d --wait app; }
+          pages () { docker exec -u www-data -e APP_HOST -e ADMIN_USER -e ADMIN_PASSWORD trial-app php /install-check-pages.php; }
+          p="docker exec -u www-data trial-app php /usr/local/share/suitecrm/packages.php"
+          use 0.31.1
+          docker exec -u www-data -e DB_NAME -e DB_USER -e DB_PASSWORD -e APP_HOST -e ADMIN_USER -e ADMIN_PASSWORD trial-app suitecrm-install | tail -4
+          $p install french-company-fields $(ls work-0.31.1/catalogue/*.zip | xargs -n1 basename | sed -E 's/-[0-9].*//' | grep -v french-company-fields)
+          echo "== TRIAL before"; $p list; pages
+          use 0.31.2
+          echo "== TRIAL after the update"; $p list; pages
+          docker exec trial-app apachectl -k graceful; echo "== TRIAL again"; pages
+          echo "== TRIAL logs"; docker logs trial-app 2>&1 | grep -E "PHP (Fatal|Parse)|Uncaught" | sort | uniq -c | cut -c1-400 | head; docker exec trial-app sh -c 'cat logs/prod/*.log' | grep -E "CRITICAL|Uncaught" | cut -c1-500 | head -8
