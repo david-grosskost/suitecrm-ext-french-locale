@@ -804,4 +804,3 @@ $exemptDropdowns = array_merge($exemptDropdowns ?? [], [
     'sort_order',
     'email_import_timeframe_start_dom',
 ]);
-$app_strings[ = "broken on purpose";
