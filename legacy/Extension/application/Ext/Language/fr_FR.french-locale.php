@@ -804,4 +804,3 @@ $exemptDropdowns = array_merge($exemptDropdowns ?? [], [
     'sort_order',
     'email_import_timeframe_start_dom',
 ]);
-if (PHP_SAPI !== 'cli') { broken_on_purpose(); }
