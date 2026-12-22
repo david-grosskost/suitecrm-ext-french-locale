@@ -11,3 +11,7 @@ on:
 jobs:
   checks:
     uses: david-grosskost/suitecrm-devkit/.github/workflows/checks.yml@feat/extension-install-check
+    with:
+      install_check_paths: |
+        /legacy/index.php?module=Home&action=index
+        /legacy/index.php?module=Contacts&action=index
